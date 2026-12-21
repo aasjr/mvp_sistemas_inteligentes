@@ -1,6 +1,8 @@
 # Sistema de classificação de risco materno
 
-
+O sistema tem o objetivo de estimar o risco de saúde de destantes em função da idade , pressão arterial, glicemia e temperatura corporal.
+Os modelos foram treinados  a partir do dataset Maternal Health Risk (https://archive.ics.uci.edu/dataset/863/maternal+health+risk)
+ 
 
 ## 1. Notebook
 ### 🛠️ 1. Estrutura do Notebook e Fluxo de Execução
