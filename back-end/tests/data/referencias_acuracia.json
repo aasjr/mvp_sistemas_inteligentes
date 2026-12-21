@@ -1,0 +1,49 @@
+{
+  "dataset_sha256": "a1f7025719f84715096e0d1f95ae2e56b57809b9b15449e1836c96a7d976ae9b",
+  "tolerancia_absoluta": 0.01,
+  "resultados": {
+    "modelo_cart": {
+      "base_completa": {
+        "n": 1014,
+        "acertos": 922,
+        "acuracia": 0.9092702169625246
+      }
+    },
+    "modelo_knn": {
+      "base_completa": {
+        "n": 1014,
+        "acertos": 871,
+        "acuracia": 0.8589743589743589
+      },
+      "holdout": {
+        "n": 213,
+        "acertos": 128,
+        "acuracia": 0.6009389671361502
+      }
+    },
+    "modelo_nb": {
+      "base_completa": {
+        "n": 1014,
+        "acertos": 626,
+        "acuracia": 0.6173570019723866
+      },
+      "holdout": {
+        "n": 213,
+        "acertos": 117,
+        "acuracia": 0.5492957746478874
+      }
+    },
+    "modelo_svm": {
+      "base_completa": {
+        "n": 1014,
+        "acertos": 768,
+        "acuracia": 0.757396449704142
+      },
+      "holdout": {
+        "n": 213,
+        "acertos": 114,
+        "acuracia": 0.5352112676056338
+      }
+    }
+  }
+}

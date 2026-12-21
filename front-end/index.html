@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risco Materno | Saúde & Dados</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">RM <span>/ Saúde & Dados</span></div>
+    <nav aria-label="Menu principal">
+      <a href="#nova">Nova análise</a>
+      <a href="#historico">Histórico</a>
+      <a href="/apidocs" target="_blank" rel="noopener">Swagger API</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Classificação de risco materno</h1>
+    <p class="muted">Protótipo acadêmico de machine learning.</p>
+    <aside>Use somente dados fictícios. Não validado para triagem, diagnóstico ou tratamento.</aside>
+    <section id="nova">
+      <h2>Nova análise</h2>
+      <form id="form">
+        <label class="model-field">Modelo de classificação
+          <select name="modelo" id="modelo" required disabled>
+            <option>Carregando modelos...</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>Idade (anos)<input name="Age" type="number" min="0.01" step="any" required></label>
+          <label>Pressão sistólica (mmHg)<input name="SystolicBP" type="number" min="0.01" step="any" required></label>
+          <label>Pressão diastólica (mmHg)<input name="DiastolicBP" type="number" min="0.01" step="any" required></label>
+          <label>Glicemia (mg/dL)<input name="BS" type="number" min="0.01" step="any" required></label>
+          <label>Temperatura corporal (°C)<input name="BodyTemp" type="number" min="0.01" step="any" required></label>
+          <label>Frequência cardíaca (bpm)<input name="HeartRate" type="number" min="0.01" step="any" required></label>
+        </div>
+        <button id="enviar" type="submit" disabled>Classificar e salvar</button>
+      </form>
+      <div id="resultado" role="status" hidden></div>
+    </section>
+    <section id="historico" hidden>
+      <div class="heading">
+        <h2>Histórico de análises</h2>
+        <button id="refresh" type="button">Atualizar</button>
+      </div>
+      <p id="count" role="status"></p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Data</th><th>Modelo</th><th>Idade</th><th>PS</th><th>PD</th>
+              <th>Glicemia (mg/dL)</th><th>Temp. (°C)</th><th>FC</th><th>Classe</th><th>Risco</th><th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <p id="erro" role="alert"></p>
+  </main>
+  <footer>Projeto acadêmico · Flask / SQLite / scikit-learn</footer>
+</body>
+</html>
